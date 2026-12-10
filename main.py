@@ -21,6 +21,8 @@ def check_entry() -> None:
     """Enforce the competition gate: 1 to 140 characters, not blank."""
     if not ENTRY.strip():
         raise SystemExit("entry must not be blank")
+    if "\n" in ENTRY:
+        raise SystemExit("entry must be a single line")
     if len(ENTRY) > MAX_CHARS:
         raise SystemExit(f"entry is {len(ENTRY)} characters, over the 140 limit")
 
