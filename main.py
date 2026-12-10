@@ -14,7 +14,19 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 140
+
+
+def check_entry() -> None:
+    """Enforce the competition gate: 1 to 140 characters, not blank."""
+    if not ENTRY.strip():
+        raise SystemExit("entry must not be blank")
+    if len(ENTRY) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(ENTRY)} characters, over the 140 limit")
+
+
 def main() -> None:
+    check_entry()
     out_dir = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
